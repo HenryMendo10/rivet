@@ -1,0 +1,14 @@
+{
+  "name": "clinica-aura",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check build-pages.js && node --check public/schedule.js && node --check public/transport.js && node --check public/demo.js && node --check public/app.js",
+    "build:pages": "node build-pages.js"
+  }
+}
