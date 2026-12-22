@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta especialidades, profesionales y horarios en la agenda de Clínica Aura.">
+  <meta name="theme-color" content="#f9f8fd">
+  <title>Clínica Aura · Agenda tu cita</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header" id="inicio">
+    <div class="shell header-inner">
+      <a class="brand" href="#inicio" aria-label="Clínica Aura, inicio">
+        <span class="brand-mark" aria-hidden="true"><span class="icon">health_and_safety</span></span>
+        <span>Clínica <strong>Aura</strong></span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#profesionales">Profesionales</a>
+      </nav>
+      <a class="button primary header-cta" href="#agenda"><span class="icon" aria-hidden="true">calendar_today</span> Agendar cita</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-label"><span class="icon" aria-hidden="true">favorite</span> Clínica de especialidades</p>
+        <h1 id="hero-title">Tu salud, <em>en<br class="hero-break"> buenas manos.</em></h1>
+        <p class="hero-description">Elige a tu especialista y agenda en línea en el horario que mejor se adapte a ti.</p>
+        <a class="button primary" href="#agenda">Reserva tu consulta <span class="icon" aria-hidden="true">arrow_forward</span></a>
+      </div>
+      <div class="hero-media">
+        <img src="./assets/doctor.webp" alt="Ilustración fotográfica de una médica en una clínica" width="1100" height="825" fetchpriority="high">
+        <a class="hero-card" href="#agenda">
+          <span class="hero-card-icon icon" aria-hidden="true">calendar_month</span>
+          <span><strong>Agenda en línea</strong><small>Consulta horarios disponibles</small></span>
+          <span class="icon hero-card-arrow" aria-hidden="true">arrow_outward</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="shell booking-section" id="agenda" aria-labelledby="booking-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="booking-title">Agenda tu cita</h2>
+          <p>Selecciona tu especialidad, profesional y horario.</p>
+        </div>
+        <span class="demo-label"><span aria-hidden="true"></span> Agenda de demostración</span>
+      </div>
+      <div class="booking-panel">
+        <div class="filters">
+          <label class="field" for="area">
+            <span>Especialidad</span>
+            <span class="select-shell"><span class="icon field-icon" aria-hidden="true">stethoscope</span><select id="area" disabled><option>Cargando especialidades…</option></select><span class="icon select-arrow" aria-hidden="true">expand_more</span></span>
+          </label>
+          <label class="field" for="doctor">
+            <span>Profesional</span>
+            <span class="select-shell"><span class="icon field-icon" aria-hidden="true">person</span><select id="doctor" disabled><option>Cargando profesionales…</option></select><span class="icon select-arrow" aria-hidden="true">expand_more</span></span>
+          </label>
+        </div>
+        <p class="error callout" id="availability-error" role="alert" hidden></p>
+        <button type="button" class="button secondary retry" id="retry" hidden>Volver a cargar</button>
+        <div class="planner">
+          <div class="calendar-pane">
+            <div class="pane-title"><span class="icon" aria-hidden="true">event</span><h3>Selecciona una fecha</h3></div>
+            <div class="calendar-header">
+              <h4 id="month-title">Calendario</h4>
+              <div class="month-buttons">
+                <button class="icon-button" type="button" id="month-prev" aria-label="Mes anterior" disabled><span class="icon" aria-hidden="true">chevron_left</span></button>
+                <button class="icon-button" type="button" id="month-next" aria-label="Mes siguiente" disabled><span class="icon" aria-hidden="true">chevron_right</span></button>
+              </div>
+            </div>
+            <div class="weekdays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+            <div class="calendar-days" id="calendar-days" role="group" aria-labelledby="month-title"></div>
+            <p class="legend"><span aria-hidden="true"></span> Disponible</p>
+          </div>
+          <div class="times-pane">
+            <div class="pane-title"><span class="icon" aria-hidden="true">schedule</span><h3>Horarios disponibles</h3></div>
+            <p class="times-date" id="times-date" aria-live="polite">Cargando disponibilidad…</p>
+            <div id="slots"></div>
+            <p class="zone"><span class="icon" aria-hidden="true">public</span> Hora de Lima (UTC−5) · Citas de 30 min</p>
+          </div>
+        </div>
+        <div class="booking-footer">
+          <p id="selection" aria-live="polite">Selecciona una hora para continuar.</p>
+          <button type="button" class="button primary" id="continue" disabled>Continuar reserva <span class="icon" aria-hidden="true">arrow_forward</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell directory" id="especialidades" aria-labelledby="areas-title">
+      <div class="section-heading"><div><h2 id="areas-title">Especialidades</h2><p>Encuentra el área de atención que necesitas.</p></div></div>
+      <div class="areas-grid" id="area-cards"></div>
+    </section>
+    <section class="shell directory professionals" id="profesionales" aria-labelledby="doctors-title">
+      <div class="section-heading"><div><h2 id="doctors-title">Profesionales</h2><p>Consulta la agenda de cada especialista.</p></div></div>
+      <div class="doctor-grid" id="doctor-cards"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="#inicio" aria-label="Clínica Aura, inicio"><span class="brand-mark" aria-hidden="true"><span class="icon">health_and_safety</span></span><span>Clínica <strong>Aura</strong></span></a>
+      <p>Sitio de demostración · Profesionales y horarios de ejemplo</p>
+      <a href="#agenda">Agendar cita <span class="icon" aria-hidden="true">arrow_outward</span></a>
+    </div>
+  </footer>
+
+  <dialog id="booking-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <button type="button" class="icon-button dialog-close" id="close-dialog" aria-label="Cerrar"><span class="icon" aria-hidden="true">close</span></button>
+      <div id="booking-details">
+        <span class="dialog-symbol icon" aria-hidden="true">event_available</span>
+        <h2 id="dialog-title">Confirma tu cita</h2>
+        <p class="dialog-summary" id="dialog-summary"></p>
+        <form id="booking-form">
+          <p class="demo-note">Esta agenda es de demostración. Ingresa datos de ejemplo.</p>
+          <label class="field" for="patient-name">Nombre completo<input id="patient-name" name="name" autocomplete="off" required minlength="2" maxlength="100" placeholder="Ej. Alex García"></label>
+          <label class="field" for="patient-email">Correo electrónico<input id="patient-email" name="email" autocomplete="off" required type="email" maxlength="254" placeholder="alex@example.com"></label>
+          <p id="booking-error" class="error" role="alert" hidden></p>
+          <button class="button primary" type="submit" id="submit-booking">Confirmar reserva <span class="icon" aria-hidden="true">arrow_forward</span></button>
+        </form>
+      </div>
+      <div id="booking-confirmation" hidden>
+        <span class="dialog-symbol success icon" aria-hidden="true">task_alt</span>
+        <h2 id="confirmation-title" tabindex="-1">Reserva confirmada</h2>
+        <p class="dialog-summary" id="confirmation-summary"></p>
+        <p class="reference">Código de reserva <strong id="booking-code"></strong></p>
+        <button class="button primary" type="button" id="done">Volver a la agenda</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
